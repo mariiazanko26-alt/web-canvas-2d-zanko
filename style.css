@@ -1,0 +1,120 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f0f0f0;
+}
+
+/* Sidebar on the left, main part on the right */
+.app {
+  display: flex;
+  gap: 12px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  background: white;
+  border: 2px solid #222;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.sidebar button {
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  background: white;
+  border: 2px solid #222;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.sidebar button:hover {
+  background: #e8e8e8;
+}
+
+/* The chosen tool is highlighted */
+.sidebar button.active {
+  background: #222;
+  color: white;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: white;
+  border: 2px solid #222;
+  border-radius: 6px;
+}
+
+.size-box {
+  flex: 1;
+  min-width: 220px;
+}
+
+.size-box input {
+  flex: 1;
+}
+
+#colorInput {
+  width: 40px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+
+/* Small squares with the last used colors */
+.color-history {
+  display: flex;
+  gap: 4px;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #222;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  border: 2px solid #222;
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: none; /* stops page scrolling while drawing on a phone */
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #555;
+}

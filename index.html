@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <title>Web Canvas Drawing</title>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Left toolbar: tools and actions -->
+    <div class="sidebar">
+      <button id="drawBtn" class="tool active" title="Draw mode (D)">D</button>
+      <button id="eraseBtn" class="tool" title="Erase mode (E)">E</button>
+      <button id="fillBtn" class="tool" title="Fill (F)">F</button>
+      <button id="stampBtn" class="tool" title="Stamp (S)">S</button>
+      <button id="undoBtn" title="Undo last action (Ctrl+Z)">↺</button>
+      <button id="cleanBtn" title="Clean the canvas (C)">C</button>
+    </div>
+
+    <div class="main">
+      <!-- Top bar: size, color, brush, stabilization -->
+      <div class="topbar">
+        <div class="box size-box">
+          <span>min</span>
+          <input type="range" id="sizeInput" min="1" max="50" value="5">
+          <span>max</span>
+        </div>
+
+        <div class="box">
+          <label for="colorInput">color</label>
+          <input type="color" id="colorInput" value="#000000">
+          <div id="colorHistory" class="color-history"></div>
+        </div>
+
+        <div class="box">
+          <label for="brushSelect">brush</label>
+          <select id="brushSelect">
+            <option value="round">1 Round</option>
+            <option value="square">2 Square</option>
+            <option value="spray">3 Spray</option>
+            <option value="soft">4 Soft</option>
+          </select>
+        </div>
+
+        <div class="box">
+          <label for="stabInput">stabilizer</label>
+          <input type="range" id="stabInput" min="0" max="10" value="0">
+        </div>
+      </div>
+
+      <canvas id="canvas" width="900" height="600"></canvas>
+
+      <p class="hint">
+        Hotkeys: D draw, E erase, F fill, S stamp, C clean, Ctrl+Z undo,
+        [ and ] change size, 1-4 choose brush
+      </p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
